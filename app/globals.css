@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* RecipeRing Brand Colors */
+  --color-primary-50: #fef7ee;
+  --color-primary-100: #fdedd6;
+  --color-primary-200: #fad7ac;
+  --color-primary-300: #f6ba77;
+  --color-primary-400: #f19340;
+  --color-primary-500: #ed751a;
+  --color-primary-600: #de5a10;
+  --color-primary-700: #b8440f;
+  --color-primary-800: #923714;
+  --color-primary-900: #762f13;
+  
+  /* Cooking Status Colors */
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  
+  /* Timer Colors */
+  --color-timer-active: #f59e0b;
+  --color-timer-warning: #ef4444;
+  --color-timer-complete: #10b981;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Fix text contrast issues */
+.text-gray-600 {
+  color: #374151 !important; /* Darker grey instead of light grey */
+}
+
+.text-gray-500 {
+  color: #6b7280 !important; /* Darker grey */
+}
+
+.text-gray-400 {
+  color: #9ca3af !important; /* Still readable grey */
+}
+
+/* Ensure all small text is readable */
+.text-sm {
+  color: #374151 !important;
+}
+
+.text-xs {
+  color: #374151 !important;
+}
+
+/* RecipeRing Component Utilities - Regular CSS */
+.btn-primary {
+  background-color: #ea580c;
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #c2410c;
+}
+
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: #111827; /* Dark text for better contrast */
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #d1d5db;
+}
+
+.btn-timer {
+  background-color: #eab308;
+  color: white;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-timer:hover {
+  background-color: #ca8a04;
+}
+
+/* Card Styles */
+.card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.recipe-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.recipe-card:hover {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  border-color: #fed7aa;
+}
+
+.step-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem;
+  border-left: 4px solid #d1d5db;
+}
+
+.step-card.active {
+  border-left-color: #ea580c;
+  background-color: #fff7ed;
+}
+
+.step-card.completed {
+  border-left-color: #10b981;
+  background-color: #ecfdf5;
+}
+
+/* Input Styles */
+.input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 0.2s;
+  color: #111827; /* Dark text in inputs */
+}
+
+.input:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #ea580c;
+}
+
+/* Timer Display */
+.timer-display {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 0.75rem;
+}
+
+.timer-active {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  background-color: #eab308;
+  color: white;
+}
+
+.timer-warning {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  background-color: #ef4444;
+  color: white;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.timer-complete {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  background-color: #10b981;
+  color: white;
+}
+
+/* Presence Indicators */
+.presence-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.presence-online {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #10b981;
+}
+
+.presence-away {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #eab308;
+}
+
+/* Progress Indicators */
+.progress-bar {
+  width: 100%;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  height: 0.5rem;
+}
+
+.progress-fill {
+  height: 0.5rem;
+  background-color: #ea580c;
+  border-radius: 9999px;
+  transition: all 0.3s;
+}
